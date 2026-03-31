@@ -3,15 +3,13 @@ const app = express();
 const http = require("http").createServer(app);
 const io = require("socket.io")(http);
 
-// Serve static files from root folder
+// Serve static files from root
 app.use(express.static("."));
 
-// WebSocket connection
 io.on("connection", (socket) => {
   console.log("User connected");
 
   socket.on("chat message", (data) => {
-    // Broadcast the message to everyone
     io.emit("chat message", data);
   });
 
